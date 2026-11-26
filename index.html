@@ -66,16 +66,21 @@ button:disabled {
   cursor: not-allowed;
 }
 
+
 #playArea {
   display: none;
-  position: relative;
-  width: min(96%, 900px);
-  height: 500px;
-  margin: 12px auto 24px;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
   background: white;
-  border: 1px solid #bbb;
-  border-radius: 8px;
+  border: none;
+  border-radius: 0;
   overflow: hidden;
+  z-index: 99999;
 }
 
 #target {
@@ -394,9 +399,19 @@ function showPracticeTrial() {
   showTarget(condition);
 }
 
-function beginMeasuredTest() {
+
+async function beginMeasuredTest() {
+  if (playArea.requestFullscreen) {
+    try {
+      await playArea.requestFullscreen();
+    } catch (error) {
+      alert("Tam ekran açılamadı. Tarayıcı izinlerini kontrol edin.");
+      return;
+    }
+  }
+
   practiceInfo.classList.add("hidden");
-  testPanel.classList.remove("hidden");
+  testPanel.classList.add("hidden");
   playArea.style.display = "block";
 
   measuredTrials = createMeasuredTrials();
